@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Przychodni — Mockup</title>
+<style>
+:root {
+    --primary: #1f4e78;
+    --primary-light: #e8f1f8;
+    --border: #cfd8e3;
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --text: #1f2933;
+    --muted: #5c6b7a;
+    --danger: #a63434;
+    --success: #246b43;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font: 14px/1.4 Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 0 14px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+h2 { margin: 0 0 12px; font-size: 17px; }
+h3 { margin: 0 0 8px; font-size: 14px; }
+
+/* Nawigacja i paski narzędzi */
+.nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.toolbar-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.toolbar-group > div {
+    min-width: 180px;
+    flex: 1;
+}
+
+/* Przyciski */
+button {
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 7px 12px;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+button.secondary {
+    background: #eef2f6;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+button.danger {
+    background: var(--danger);
+}
+
+button.success {
+    background: var(--success);
+}
+
+button.sm {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+/* Formularze */
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin: 8px 0 3px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid #b8c4d0;
+    border-radius: 4px;
+    font: inherit;
+    background: #fff;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+textarea.large {
+    min-height: 125px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0 12px;
+}
+
+.form-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Wiersze list (Zarządzanie, Kolejka lekarza, Zlecenia laboranta) */
+.list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 6px;
+    background: #fff;
+}
+
+.list-row.archived {
+    background: #f7f8fa;
+    opacity: 0.72;
+}
+
+.row-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.row-actions {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* Etykiety */
+.tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.tag.arch {
+    background: #eceff2;
+    color: var(--muted);
+}
+
+.tag.done {
+    background: #e3f3ea;
+    color: var(--success);
+}
+
+.tag.wait {
+    background: #fdf3dc;
+    color: #8a5a00;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Logowanie */
+.login-box {
+    max-width: 440px;
+    margin: 28px auto;
+}
+
+.role-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 6px 0 12px;
+}
+
+.role-btn {
+    background: #eef2f6;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 6px;
+    font-size: 13px;
+}
+
+.role-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+/* Obsługa wizyty — blok obowiązkowy i moduły opcjonalne */
+.integrated-block {
+    border: 2px solid var(--primary);
+    border-radius: 5px;
+    padding: 12px;
+    background: #fafcfe;
+    margin-bottom: 14px;
+}
+
+.optional-module {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px;
+    background: #fff;
+    margin-bottom: 12px;
+}
+
+.sub-item {
+    border: 1px solid var(--border);
+    background: #f9fbfd;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+}
+
+.sub-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+/* ==================================================
+   KOMPAKTOWA HISTORIA MEDYCZNA (TIGHT LAYOUT)
+================================================== */
+.history-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.visit-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #fff;
+    font-size: 12.5px;
+    line-height: 1.28;
+}
+
+.visit-head {
+    background: #e9f0f7;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.visit-body {
+    padding: 5px 8px;
+}
+
+.h-line {
+    margin: 0 0 2px;
+}
+
+.h-line:last-child {
+    margin-bottom: 0;
+}
+
+.h-sub {
+    margin: 2px 0 0 10px;
+    padding-left: 6px;
+    border-left: 2px solid var(--border);
+}
+
+/* Karta szczegółów zlecenia laboranta */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.detail-box {
+    border: 1px solid var(--border);
+    background: #f9fbfd;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.detail-box div {
+    margin-bottom: 3px;
+}
+
+@media (max-width: 640px) {
+    .list-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .row-actions {
+        justify-content: flex-end;
+    }
+    .role-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>System Przychodni</h1>
+    </div>
+    <div id="sessionBar"></div>
+</header>
+
+<main id="app"></main>
+
+<script>
+/* ==================================================
+   1. RELACYJNA BAZA DANYCH (SYMULACJA JSON)
+================================================== */
+
+const STORAGE_KEY = 'przychodnia_rel_mockup_v1';
+
+const seedDB = {
+    pacjenci: [
+        {
+            id_pacjenta: 'P101',
+            imie: 'Jan',
+            nazwisko: 'Kowalski',
+            pesel: '88031412345',
+            telefon: '500 111 222',
+            email: 'jan.kowalski@example.com',
+            adres: 'Wrocław, ul. Leśna 4',
+            archiwum: false
+        },
+        {
+            id_pacjenta: 'P102',
+            imie: 'Anna',
+            nazwisko: 'Nowak',
+            pesel: '92082112345',
+            telefon: '500 333 444',
+            email: 'anna.nowak@example.com',
+            adres: 'Wrocław, ul. Polna 8',
+            archiwum: false
+        },
+        {
+            id_pacjenta: 'P103',
+            imie: 'Tomasz',
+            nazwisko: 'Lis',
+            pesel: '75021012345',
+            telefon: '500 555 666',
+            email: 'tomasz.lis@example.com',
+            adres: 'Wrocław, ul. Ogrodowa 2',
+            archiwum: true
+        }
+    ],
+
+    lekarze: [
+        {
+            id_lekarza: 'L201',
+            imie: 'Piotr',
+            nazwisko: 'Wiśniewski',
+            specjalizacja: 'Internista',
+            telefon: '600 111 222',
+            email: 'p.wisniewski@przychodnia.pl',
+            archiwum: false
+        },
+        {
+            id_lekarza: 'L202',
+            imie: 'Maria',
+            nazwisko: 'Zielińska',
+            specjalizacja: 'Kardiolog',
+            telefon: '600 333 444',
+            email: 'm.zielinska@przychodnia.pl',
+            archiwum: false
+        },
+        {
+            id_lekarza: 'L203',
+            imie: 'Katarzyna',
+            nazwisko: 'Wójcik',
+            specjalizacja: 'Dermatolog',
+            telefon: '600 555 666',
+            email: 'k.wojcik@przychodnia.pl',
+            archiwum: true
+        }
+    ],
+
+    uzytkownicy: [
+        { id_uzytkownika: 'U01', login: 'kierownik', haslo: 'admin1', rola: 'manager', id_powiazane: null },
+        { id_uzytkownika: 'U02', login: 'asystent', haslo: 'asyst1', rola: 'assistant', id_powiazane: null },
+        { id_uzytkownika: 'U03', login: 'lekarz', haslo: 'lekarz1', rola: 'doctor', id_powiazane: 'L201' },
+        { id_uzytkownika: 'U04', login: 'laborant', haslo: 'labor1', rola: 'lab', id_powiazane: null },
+        { id_uzytkownika: 'U05', login: 'jan', haslo: 'pacjent1', rola: 'patient', id_powiazane: 'P101' }
+    ],
+
+    // Zapisy na wizyty (BEZ kalendarza i terminarza — wyłącznie powiązanie pacjent-lekarz + powód)
+    zapisy: [
+        {
+            id_zapisu: 'ZAP401',
+            id_pacjenta: 'P101',
+            id_lekarza: 'L201',
+            powod_wizyty: 'Nawracające bóle głowy i podwyższone ciśnienie',
+            status: 'Oczekuje'
+        },
+        {
+            id_zapisu: 'ZAP402',
+            id_pacjenta: 'P102',
+            id_lekarza: 'L201',
+            powod_wizyty: 'Uporczywy kaszel od 5 dni, stan podgorączkowy',
+            status: 'Oczekuje'
+        },
+        {
+            id_zapisu: 'ZAP403',
+            id_pacjenta: 'P101',
+            id_lekarza: 'L202',
+            powod_wizyty: 'Kontrola kardiologiczna po zmianie leków',
+            status: 'Oczekuje'
+        }
+    ],
+
+    wizyty: [
+        {
+            id_wizyty: 'W501',
+            id_pacjenta: 'P101',
+            id_lekarza: 'L202',
+            data_wizyty: '2026-11-12',
+            powod_wizyty: 'Bóle głowy i zawroty',
+            wywiad: 'Pacjent zgłasza okresowe bóle głowy rano oraz wartości ciśnienia 150/95 mmHg.',
+            diagnoza: 'Nadciśnienie tętnicze samoistne',
+            kod_icd10: 'I10',
+            zalecenia: 'Codzienny pomiar ciśnienia, dieta z ograniczeniem sodu.'
+        },
+        {
+            id_wizyty: 'W488',
+            id_pacjenta: 'P101',
+            id_lekarza: 'L201',
+            data_wizyty: '2026-06-04',
+            powod_wizyty: 'Infekcja górnych dróg oddechowych',
+            wywiad: 'Kaszel mokry, katar i temperatura 37.8°C od 3 dni. Osłuchowo bez zmian.',
+            diagnoza: 'Ostre zapalenie nosa i gardła',
+            kod_icd10: 'J00',
+            zalecenia: 'Odpoczynek, nawodnienie, kontrola przy braku poprawy.'
+        },
+        {
+            id_wizyty: 'W472',
+            id_pacjenta: 'P102',
+            id_lekarza: 'L201',
+            data_wizyty: '2026-10-19',
+            powod_wizyty: 'Ból gardła i osłabienie',
+            wywiad: 'Pacjentka zgłasza silny ból gardła przy przełykaniu oraz osłabienie od 2 dni.',
+            diagnoza: 'Ostre zapalenie gardła',
+            kod_icd10: 'J02.9',
+            zalecenia: 'Nawadnianie, leczenie objawowe.'
+        }
+    ],
+
+    recepty: [
+        {
+            id_recepty: 'R601',
+            id_wizyty: 'W501',
+            id_pacjenta: 'P101',
+            id_lekarza: 'L202',
+            nazwa_leku: 'Amlodypina 5 mg',
+            dawkowanie: '1 tabletka rano',
+            ilosc_opakowan: '2 op. (po 30 tabl.)',
+            uwagi: 'Przyjmować codziennie o stałej porze'
+        },
+        {
+            id_recepty: 'R602',
+            id_wizyty: 'W488',
+            id_pacjenta: 'P101',
+            id_lekarza: 'L201',
+            nazwa_leku: 'Paracetamol 500 mg',
+            dawkowanie: '1-2 tabl. co 6 godz. w razie gorączki',
+            ilosc_opakowan: '1 op.',
+            uwagi: 'Maksymalnie 4 g na dobę'
+        }
+    ],
+
+    zlecenia_badan: [
+        {
+            id_zlecenia: 'Z301',
+            id_wizyty: 'W501',
+            id_pacjenta: 'P101',
+            id_lekarza: 'L202',
+            rodzaj_badania: 'Morfologia krwi + Lipidogram',
+            laboratorium: 'Laboratorium Centralne',
+            uwagi_lekarza: 'Pobranie na czczo',
+            status: 'Oczekuje',
+            wynik: '',
+            jednostki_zakres: '',
+            opis_wyniku: ''
+        },
+        {
+            id_zlecenia: 'Z302',
+            id_wizyty: 'W472',
+            id_pacjenta: 'P102',
+            id_lekarza: 'L201',
+            rodzaj_badania: 'CRP ilościowe',
+            laboratorium: 'Laboratorium Centralne',
+            uwagi_lekarza: 'Ocena stanu zapalnego',
+            status: 'Zrealizowane',
+            wynik: '4.1 mg/l',
+            jednostki_zakres: '0–5 mg/l',
+            opis_wyniku: 'Wartość w granicach normy referencyjnej.'
+        },
+        {
+            id_zlecenia: 'Z303',
+            id_wizyty: 'W472',
+            id_pacjenta: 'P102',
+            id_lekarza: 'L201',
+            rodzaj_badania: 'Wymaz z gardła',
+            laboratorium: 'Laboratorium Diagnostyczne',
+            uwagi_lekarza: 'Wykluczenie zakażenia paciorkowcem',
+            status: 'Oczekuje',
+            wynik: '',
+            jednostki_zakres: '',
+            opis_wyniku: ''
+        }
+    ]
+};
+
+let db = loadDB();
+let currentUser = null;
+let selectedLoginRole = 'manager';
+let rxSeq = 0;
+let labSeq = 0;
+
+function loadDB() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(seedDB);
+    } catch {
+        return structuredClone(seedDB);
+    }
+}
+
+function saveDB() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+}
+
+function el(id) {
+    return document.getElementById(id);
+}
+
+function esc(val = '') {
+    return String(val).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+}
+
+function getPatient(id) {
+    return db.pacjenci.find(p => p.id_pacjenta === id);
+}
+
+function getDoctor(id) {
+    return db.lekarze.find(d => d.id_lekarza === id);
+}
+
+function fullName(o) {
+    return o ? `${o.imie} ${o.nazwisko}` : '—';
+}
+
+function roleLabel(role) {
+    return {
+        manager: 'Kierownik',
+        assistant: 'Asystent',
+        doctor: 'Lekarz',
+        lab: 'Laborant',
+        patient: 'Pacjent',
+        guest: 'Gość'
+    }[role] || role;
+}
+
+function nextId(prefix) {
+    return prefix + Date.now().toString().slice(-5) + Math.floor(Math.random() * 10);
+}
+
+function renderSessionBar() {
+    el('sessionBar').innerHTML = currentUser
+        ? `<span class="tag" style="background:#fff;color:var(--primary)">${esc(roleLabel(currentUser.rola))}: ${esc(currentUser.login)}</span>
+           <button class="secondary sm" onclick="logout()">Wyloguj</button>`
+        : '';
+}
+
+/* ==================================================
+   2. EKRAN LOGOWANIA I WYBORU ROLI
+================================================== */
+
+function renderLogin() {
+    renderSessionBar();
+    const roles = [
+        ['manager', 'Kierownik'],
+        ['assistant', 'Asystent'],
+        ['doctor', 'Lekarz'],
+        ['lab', 'Laborant'],
+        ['patient', 'Pacjent'],
+        ['guest', 'Gość']
+    ];
+    const isGuest = selectedLoginRole === 'guest';
+
+    el('app').innerHTML = `
+        <section class="panel login-box">
+            <h2>Logowanie — wybierz rolę</h2>
+            <div class="role-buttons">
+                ${roles.map(([key, label]) => `
+                    <button type="button"
+                        class="role-btn ${selectedLoginRole === key ? 'active' : ''}"
+                        onclick="selectRole('${key}')">${label}</button>
+                `).join('')}
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+                ${isGuest ? `
+                    <p class="muted">Tryb Gościa umożliwia podgląd dostępnych lekarzy bez logowania.</p>
+                    <button type="submit">Wejdź jako Gość</button>
+                ` : `
+                    <label>Login</label>
+                    <input id="loginInput" required autocomplete="username">
+                    <label>Hasło</label>
+                    <input id="passInput" type="password" required autocomplete="current-password">
+                    <div class="form-actions">
+                        <button type="submit">Zaloguj jako ${esc(roleLabel(selectedLoginRole))}</button>
+                    </div>
+                `}
+            </form>
+
+            <p class="muted" style="margin-top:12px">
+                Dane testowe: kierownik/admin1 · asystent/asyst1 · lekarz/lekarz1 · laborant/labor1 · jan/pacjent1
+            </p>
+        </section>
+    `;
+}
+
+function selectRole(role) {
+    selectedLoginRole = role;
+    renderLogin();
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+    if (selectedLoginRole === 'guest') {
+        currentUser = { login: 'Gość', rola: 'guest', id_powiazane: null };
+        renderHome();
+        return;
+    }
+
+    const login = el('loginInput').value.trim();
+    const haslo = el('passInput').value;
+    const found = db.uzytkownicy.find(u =>
+        u.rola === selectedLoginRole && u.login === login && u.haslo === haslo
+    );
+
+    if (!found) {
+        alert('Błędny login, hasło lub wybrana rola.');
+        return;
+    }
+
+    currentUser = found;
+    renderHome();
+}
+
+function logout() {
+    currentUser = null;
+    renderLogin();
+}
+
+function renderHome() {
+    renderSessionBar();
+    if (currentUser.rola === 'manager') renderManagementView('doctors');
+    else if (currentUser.rola === 'assistant') renderManagementView('patients');
+    else if (currentUser.rola === 'doctor') renderDoctorPanel();
+    else if (currentUser.rola === 'lab') renderLabPanel();
+    else if (currentUser.rola === 'patient') renderPatientPanel('book');
+    else if (currentUser.rola === 'guest') renderGuestPanel();
+}
+
+/* ==================================================
+   3. PANEL ZARZĄDZANIA (KIEROWNIK / ASYSTENT)
+      Jeden widok, odwracalna archiwizacja, jeden formularz
+================================================== */
+
+function renderManagementView(entityType) {
+    const isDoc = entityType === 'doctors';
+    const title = isDoc ? 'Zarządzanie — Lekarze' : 'Zarządzanie — Pacjenci';
+
+    el('app').innerHTML = `
+        <section class="panel">
+            <div class="toolbar">
+                <h2 style="margin:0">${title}</h2>
+                <button onclick="renderEntityForm('${entityType}', null)">Dodaj nowego</button>
+            </div>
+
+            <div class="toolbar">
+                <div class="toolbar-group">
+                    <div>
+                        <label style="margin-top:0">Szukaj (Imię i nazwisko, ID, Specjalizacja)</label>
+                        <input id="mgmtSearch" placeholder="Wpisz frazę..." oninput="renderManagementList('${entityType}')">
+                    </div>
+                    <div>
+                        <label style="margin-top:0">Sortuj według</label>
+                        <select id="mgmtSort" onchange="renderManagementList('${entityType}')">
+                            <option value="name">Imię i nazwisko</option>
+                            <option value="id">ID</option>
+                            <option value="spec">Specjalizacja</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mgmtList"></div>
+        </section>
+    `;
+
+    renderManagementList(entityType);
+}
+
+function renderManagementList(entityType) {
+    const isDoc = entityType === 'doctors';
+    const source = isDoc ? db.lekarze : db.pacjenci;
+    const q = (el('mgmtSearch')?.value || '').trim().toLocaleLowerCase('pl');
+    const sortBy = el('mgmtSort')?.value || 'name';
+
+    const filtered = source.filter(item => {
+        const idVal = isDoc ? item.id_lekarza : item.id_pacjenta;
+        const specVal = isDoc ? item.specjalizacja : '';
+        return `${item.imie} ${item.nazwisko} ${idVal} ${specVal}`.toLocaleLowerCase('pl').includes(q);
+    }).sort((a, b) => {
+        if (sortBy === 'id') {
+            return (isDoc ? a.id_lekarza : a.id_pacjenta).localeCompare(isDoc ? b.id_lekarza : b.id_pacjenta, 'pl');
+        }
+        if (sortBy === 'spec') {
+            return (a.specjalizacja || '').localeCompare(b.specjalizacja || '', 'pl')
+                || `${a.nazwisko} ${a.imie}`.localeCompare(`${b.nazwisko} ${b.imie}`, 'pl');
+        }
+        return `${a.nazwisko} ${a.imie}`.localeCompare(`${b.nazwisko} ${b.imie}`, 'pl');
+    });
+
+    el('mgmtList').innerHTML = filtered.length ? filtered.map(item => {
+        const id = isDoc ? item.id_lekarza : item.id_pacjenta;
+        const meta = isDoc
+            ? `Specjalizacja: <b>${esc(item.specjalizacja)}</b> · Tel: ${esc(item.telefon || '—')} · ${esc(item.email || '—')}`
+            : `PESEL: ${esc(item.pesel || '—')} · Tel: ${esc(item.telefon || '—')} · ${esc(item.adres || '—')}`;
+
+        return `
+            <div class="list-row ${item.archiwum ? 'archived' : ''}">
+                <div class="row-info">
+                    <span class="tag">${esc(id)}</span>
+                    <b>${esc(fullName(item))}</b>
+                    ${item.archiwum ? '<span class="tag arch">Zarchiwizowany</span>' : ''}
+                    <div class="muted">${meta}</div>
+                </div>
+                <div class="row-actions">
+                    <button class="secondary sm" onclick="renderEntityForm('${entityType}', '${id}')">Aktualizuj</button>
+                    <button class="${item.archiwum ? 'success' : 'danger'} sm"
+                            onclick="toggleArchive('${entityType}', '${id}')">
+                        ${item.archiwum ? 'Przywróć' : 'Archiwizuj'}
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('') : '<p class="muted">Brak rekordów spełniających kryteria.</p>';
+}
+
+function toggleArchive(entityType, id) {
+    const isDoc = entityType === 'doctors';
+    const item = isDoc ? getDoctor(id) : getPatient(id);
+    if (!item) return;
+    item.archiwum = !item.archiwum;
+    saveDB();
+    renderManagementList(entityType);
+}
+
+/* Wspólny komponent formularza dla [Dodaj nowego] i [Aktualizuj] */
+function renderEntityForm(entityType, id) {
+    const isDoc = entityType === 'doctors';
+    const record = id ? (isDoc ? getDoctor(id) : getPatient(id)) : {};
+    const modeLabel = id ? `Aktualizuj (${id})` : `Dodaj nowego ${isDoc ? 'lekarza' : 'pacjenta'}`;
+
+    el('app').innerHTML = `
+        <section class="panel">
+            <h2>${esc(modeLabel)}</h2>
+            <form onsubmit="saveEntityForm(event, '${entityType}', '${id || ''}')">
+                <div class="form-grid">
+                    <div>
+                        <label>Imię *</label>
+                        <input id="ef_imie" required value="${esc(record.imie || '')}">
+                    </div>
+                    <div>
+                        <label>Nazwisko *</label>
+                        <input id="ef_nazwisko" required value="${esc(record.nazwisko || '')}">
+                    </div>
+                    ${isDoc ? `
+                        <div>
+                            <label>Specjalizacja *</label>
+                            <input id="ef_spec" required value="${esc(record.specjalizacja || '')}">
+                        </div>
+                    ` : `
+                        <div>
+                            <label>PESEL *</label>
+                            <input id="ef_pesel" required pattern="[0-9]{11}" maxlength="11" value="${esc(record.pesel || '')}">
+                        </div>
+                        <div>
+                            <label>Adres</label>
+                            <input id="ef_adres" value="${esc(record.adres || '')}">
+                        </div>
+                    `}
+                    <div>
+                        <label>Telefon</label>
+                        <input id="ef_tel" value="${esc(record.telefon || '')}">
+                    </div>
+                    <div>
+                        <label>E-mail</label>
+                        <input id="ef_email" type="email" value="${esc(record.email || '')}">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">${id ? 'Zapisz zmiany' : 'Dodaj rekord'}</button>
+                    <button type="button" class="secondary" onclick="renderManagementView('${entityType}')">Anuluj</button>
+                </div>
+            </form>
+        </section>
+    `;
+}
+
+function saveEntityForm(e, entityType, id) {
+    e.preventDefault();
+    const isDoc = entityType === 'doctors';
+    const arr = isDoc ? db.lekarze : db.pacjenci;
+    let item = id ? (isDoc ? getDoctor(id) : getPatient(id)) : null;
+
+    if (!item) {
+        item = isDoc
+            ? { id_lekarza: nextId('L'), archiwum: false }
+            : { id_pacjenta: nextId('P'), archiwum: false };
+        arr.push(item);
+    }
+
+    item.imie = el('ef_imie').value.trim();
+    item.nazwisko = el('ef_nazwisko').value.trim();
+    item.telefon = el('ef_tel').value.trim();
+    item.email = el('ef_email').value.trim();
+
+    if (isDoc) {
+        item.specjalizacja = el('ef_spec').value.trim();
+    } else {
+        item.pesel = el('ef_pesel').value.trim();
+        item.adres = el('ef_adres').value.trim();
+    }
+
+    saveDB();
+    renderManagementView(entityType);
+}
+
+/* ==================================================
+   4. PANEL PACJENTA (ZAPIS BEZ KALENDARZA + HISTORIA)
+================================================== */
+
+function renderPatientPanel(tab = 'book') {
+    const p = getPatient(currentUser.id_powiazane);
+    const navHtml = `
+        <div class="nav">
+            <button class="${tab === 'book' ? '' : 'secondary'}" onclick="renderPatientPanel('book')">Zapisz się na wizytę</button>
+            <button class="${tab === 'history' ? '' : 'secondary'}" onclick="renderPatientPanel('history')">Historia medyczna</button>
+        </div>
+    `;
+
+    if (tab === 'history') {
+        el('app').innerHTML = `
+            <section class="panel">
+                ${navHtml}
+                <h2>Historia medyczna — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
+                ${buildCompactMedicalHistory(p.id_pacjenta)}
+            </section>
+        `;
+        return;
+    }
+
+    const activeDoctors = db.lekarze.filter(d => !d.archiwum);
+    const pending = db.zapisy.filter(z => z.id_pacjenta === p.id_pacjenta && z.status === 'Oczekuje');
+
+    el('app').innerHTML = `
+        <section class="panel">
+            ${navHtml}
+            <h2>Zapis na wizytę — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
+
+            <form onsubmit="submitPatientBooking(event)">
+                <label>Wybierz lekarza *</label>
+                <select id="book_lekarz" required>
+                    <option value="">— Wybierz lekarza —</option>
+                    ${activeDoctors.map(d => `
+                        <option value="${d.id_lekarza}">
+                            ${esc(fullName(d))} — ${esc(d.specjalizacja)} (${esc(d.id_lekarza)})
+                        </option>
+                    `).join('')}
+                </select>
+
+                <label>Powód wizyty *</label>
+                <textarea id="book_powod" required placeholder="Opisz powód zgłoszenia się na wizytę..."></textarea>
+
+                <div class="form-actions">
+                    <button type="submit">Zapisz się na wizytę</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h3>Twoje aktywne zapisy do lekarzy</h3>
+            ${pending.length ? pending.map(z => {
+                const doc = getDoctor(z.id_lekarza);
+                return `
+                    <div class="list-row">
+                        <div class="row-info">
+                            <span class="tag">${esc(z.id_zapisu)}</span>
+                            <b>${esc(fullName(doc))}</b> (${esc(doc?.specjalizacja || '—')})
+                            <div class="muted">Powód: ${esc(z.powod_wizyty)}</div>
+                        </div>
+                        <span class="tag wait">${esc(z.status)}</span>
+                    </div>
+                `;
+            }).join('') : '<p class="muted">Brak aktywnych zapisów.</p>'}
+        </section>
+    `;
+}
+
+function submitPatientBooking(e) {
+    e.preventDefault();
+    db.zapisy.push({
+        id_zapisu: nextId('ZAP'),
+        id_pacjenta: currentUser.id_powiazane,
+        id_lekarza: el('book_lekarz').value,
+        powod_wizyty: el('book_powod').value.trim(),
+        status: 'Oczekuje'
+    });
+    saveDB();
+    alert('Zapisano na wizytę. Zgłoszenie pojawiło się na liście wybranego lekarza.');
+    renderPatientPanel('book');
+}
+
+/* ==================================================
+   5. PANEL LEKARZA (LISTA ZAPISANYCH + OBSŁUGA WIZYTY)
+================================================== */
+
+function renderDoctorPanel() {
+    const doc = getDoctor(currentUser.id_powiazane);
+    const waiting = db.zapisy.filter(z =>
+        z.id_lekarza === currentUser.id_powiazane && z.status === 'Oczekuje'
+    );
+
+    el('app').innerHTML = `
+        <section class="panel">
+            <h2>Panel Lekarza — ${esc(fullName(doc))} <span class="tag">${esc(doc?.id_lekarza || '')}</span> <span class="muted">${esc(doc?.specjalizacja || '')}</span></h2>
+            <h3>Zapisani pacjenci oczekujący na wizytę</h3>
+            ${waiting.length ? waiting.map(z => {
+                const p = getPatient(z.id_pacjenta);
+                return `
+                    <div class="list-row">
+                        <div class="row-info">
+                            <span class="tag">${esc(p.id_pacjenta)}</span>
+                            <b>${esc(fullName(p))}</b>
+                            <span class="muted">· Zapis: ${esc(z.id_zapisu)} · PESEL: ${esc(p.pesel)}</span>
+                            <div style="margin-top:2px"><b>Powód wizyty:</b> ${esc(z.powod_wizyty)}</div>
+                        </div>
+                        <div class="row-actions">
+                            <button class="sm" onclick="renderVisitForm('${z.id_zapisu}')">Obsłuż wizytę</button>
+                            <button class="secondary sm" onclick="renderDoctorPatientHistory('${p.id_pacjenta}')">Historia medyczna</button>
+                        </div>
+                    </div>
+                `;
+            }).join('') : '<p class="muted">Brak zapisanych pacjentów oczekujących na wizytę.</p>'}
+        </section>
+    `;
+}
+
+function renderDoctorPatientHistory(idPacjenta) {
+    const p = getPatient(idPacjenta);
+    el('app').innerHTML = `
+        <section class="panel">
+            <div class="toolbar">
+                <h2 style="margin:0">Historia medyczna — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
+                <button class="secondary sm" onclick="renderDoctorPanel()">Powrót do listy pacjentów</button>
+            </div>
+            ${buildCompactMedicalHistory(idPacjenta)}
+        </section>
+    `;
+}
+
+/* Obsługa wizyty:
+   - Zintegrowany obowiązkowy blok: Wywiad + Diagnoza
+   - Osobne opcjonalne moduły poniżej: Recepty, Zlecenia badań */
+function renderVisitForm(idZapisu) {
+    const z = db.zapisy.find(x => x.id_zapisu === idZapisu);
+    const p = getPatient(z.id_pacjenta);
+    rxSeq = 0;
+    labSeq = 0;
+
+    el('app').innerHTML = `
+        <section class="panel">
+            <div class="toolbar">
+                <div>
+                    <h2 style="margin:0">Obsługa wizyty — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
+                    <div class="muted">Zapis: ${esc(z.id_zapisu)} · PESEL: ${esc(p.pesel)} · Powód: <b>${esc(z.powod_wizyty)}</b></div>
+                </div>
+                <button class="secondary sm" onclick="renderDoctorPatientHistory('${p.id_pacjenta}')">Podgląd historii</button>
+            </div>
+
+            <form onsubmit="saveVisit(event, '${z.id_zapisu}')">
+                <!-- JEDEN OBOWIĄZKOWY ZINTEGROWANY BLOK: WYWIAD + DIAGNOZA -->
+                <div class="integrated-block">
+                    <h3>Wywiad i Diagnoza <span class="tag">BLOK OBOWIĄZKOWY</span></h3>
+                    <label>Wywiad medyczny *</label>
+                    <textarea id="v_wywiad" class="large" required placeholder="Opis objawów, badanie przedmiotowe, informacje od pacjenta..."></textarea>
+
+                    <label>Diagnoza *</label>
+                    <textarea id="v_diagnoza" required placeholder="Rozpoznanie kliniczne..."></textarea>
+
+                    <div class="form-grid">
+                        <div>
+                            <label>Kod ICD-10</label>
+                            <input id="v_icd" placeholder="np. I10, J00">
+                        </div>
+                        <div>
+                            <label>Zalecenia dla pacjenta</label>
+                            <input id="v_zalecenia" placeholder="np. kontrola, nawodnienie">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OSOBNY OPCJONALNY MODUŁ: RECEPTY -->
+                <div class="optional-module">
+                    <div class="toolbar" style="margin-bottom:8px">
+                        <h3 style="margin:0">Recepty <span class="muted">(opcjonalne — tabela: recepty)</span></h3>
+                        <button type="button" class="secondary sm" onclick="addRxRow()">+ Dodaj receptę</button>
+                    </div>
+                    <div id="rxContainer"></div>
+                </div>
+
+                <!-- OSOBNY OPCJONALNY MODUŁ: ZLECENIA BADAŃ -->
+                <div class="optional-module">
+                    <div class="toolbar" style="margin-bottom:8px">
+                        <h3 style="margin:0">Zlecenia badań <span class="muted">(opcjonalne — tabela: zlecenia_badan)</span></h3>
+                        <button type="button" class="secondary sm" onclick="addLabRow()">+ Dodaj zlecenie badania</button>
+                    </div>
+                    <div id="labContainer"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">Zapisz wizytę</button>
+                    <button type="button" class="secondary" onclick="renderDoctorPanel()">Anuluj</button>
+                </div>
+            </form>
+        </section>
+    `;
+}
+
+function addRxRow() {
+    rxSeq++;
+    const idx = rxSeq;
+    el('rxContainer').insertAdjacentHTML('beforeend', `
+        <div class="sub-item" id="rx_item_${idx}">
+            <div class="sub-item-head">
+                <b>Recepta #${idx}</b>
+                <button type="button" class="danger sm" onclick="el('rx_item_${idx}').remove()">Usuń</button>
+            </div>
+            <div class="form-grid">
+                <div>
+                    <label>Nazwa leku *</label>
+                    <input class="rx-lek" required placeholder="np. Amoksycylina 500 mg">
+                </div>
+                <div>
+                    <label>Dawkowanie *</label>
+                    <input class="rx-dawka" required placeholder="np. 1 tabl. co 8 godz.">
+                </div>
+                <div>
+                    <label>Ilość opakowań</label>
+                    <input class="rx-ilosc" placeholder="np. 1 op. (20 tabl.)">
+                </div>
+                <div>
+                    <label>Uwagi</label>
+                    <input class="rx-uwagi" placeholder="np. po posiłku">
+                </div>
+            </div>
+        </div>
+    `);
+}
+
+function addLabRow() {
+    labSeq++;
+    const idx = labSeq;
+    el('labContainer').insertAdjacentHTML('beforeend', `
+        <div class="sub-item" id="lab_item_${idx}">
+            <div class="sub-item-head">
+                <b>Zlecenie badania #${idx}</b>
+                <button type="button" class="danger sm" onclick="el('lab_item_${idx}').remove()">Usuń</button>
+            </div>
+            <div class="form-grid">
+                <div>
+                    <label>Rodzaj badania *</label>
+                    <input class="lab-rodzaj" required placeholder="np. Morfologia krwi, TSH, EKG">
+                </div>
+                <div>
+                    <label>Laboratorium</label>
+                    <select class="lab-miejsce">
+                        <option>Laboratorium Centralne</option>
+                        <option>Laboratorium Diagnostyczne</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Uwagi lekarza</label>
+                    <input class="lab-uwagi" placeholder="np. na czczo, pilne">
+                </div>
+            </div>
+        </div>
+    `);
+}
+
+function saveVisit(e, idZapisu) {
+    e.preventDefault();
+    const z = db.zapisy.find(x => x.id_zapisu === idZapisu);
+    const idWizyty = nextId('W');
+    const today = new Date().toISOString().slice(0, 10);
+
+    // 1. Zapis do tabeli: wizyty
+    db.wizyty.push({
+        id_wizyty: idWizyty,
+        id_pacjenta: z.id_pacjenta,
+        id_lekarza: currentUser.id_powiazane,
+        data_wizyty: today,
+        powod_wizyty: z.powod_wizyty,
+        wywiad: el('v_wywiad').value.trim(),
+        diagnoza: el('v_diagnoza').value.trim(),
+        kod_icd10: el('v_icd').value.trim(),
+        zalecenia: el('v_zalecenia').value.trim()
+    });
+
+    // 2. Zapis do tabeli: recepty (FK: id_wizyty, id_pacjenta, id_lekarza)
+    document.querySelectorAll('#rxContainer .sub-item').forEach(node => {
+        db.recepty.push({
+            id_recepty: nextId('R'),
+            id_wizyty: idWizyty,
+            id_pacjenta: z.id_pacjenta,
+            id_lekarza: currentUser.id_powiazane,
+            nazwa_leku: node.querySelector('.rx-lek').value.trim(),
+            dawkowanie: node.querySelector('.rx-dawka').value.trim(),
+            ilosc_opakowan: node.querySelector('.rx-ilosc').value.trim(),
+            uwagi: node.querySelector('.rx-uwagi').value.trim()
+        });
+    });
+
+    // 3. Zapis do tabeli: zlecenia_badan (FK: id_wizyty, id_pacjenta, id_lekarza)
+    document.querySelectorAll('#labContainer .sub-item').forEach(node => {
+        db.zlecenia_badan.push({
+            id_zlecenia: nextId('Z'),
+            id_wizyty: idWizyty,
+            id_pacjenta: z.id_pacjenta,
+            id_lekarza: currentUser.id_powiazane,
+            rodzaj_badania: node.querySelector('.lab-rodzaj').value.trim(),
+            laboratorium: node.querySelector('.lab-miejsce').value,
+            uwagi_lekarza: node.querySelector('.lab-uwagi').value.trim(),
+            status: 'Oczekuje',
+            wynik: '',
+            jednostki_zakres: '',
+            opis_wyniku: ''
+        });
+    });
+
+    z.status = 'Zrealizowana';
+    saveDB();
+    renderDoctorPatientHistory(z.id_pacjenta);
+}
+
+/* ==================================================
+   6. UNIWERSALNA, KOMPAKTOWA HISTORIA MEDYCZNA
+      Wspólny kod dla Pacjenta i Lekarza
+================================================== */
+
+function buildCompactMedicalHistory(idPacjenta) {
+    const visits = db.wizyty
+        .filter(v => v.id_pacjenta === idPacjenta)
+        .sort((a, b) => b.data_wizyty.localeCompare(a.data_wizyty) || b.id_wizyty.localeCompare(a.id_wizyty));
+
+    if (!visits.length) {
+        return '<p class="muted">Brak odbytych wizyt w dokumentacji.</p>';
+    }
+
+    return `<div class="history-wrap">${visits.map(v => {
+        const doc = getDoctor(v.id_lekarza);
+        const rxs = db.recepty.filter(r => r.id_wizyty === v.id_wizyty);
+        const labs = db.zlecenia_badan.filter(l => l.id_wizyty === v.id_wizyty);
+
+        return `
+            <article class="visit-card">
+                <div class="visit-head">
+                    <span><b>${esc(v.id_wizyty)}</b> · ${esc(v.data_wizyty)} · Lekarz: <b>${esc(fullName(doc))}</b> (${esc(doc?.specjalizacja || '—')}, ${esc(v.id_lekarza)})</span>
+                    <span>Powód: ${esc(v.powod_wizyty)}</span>
+                </div>
+                <div class="visit-body">
+                    <div class="h-line"><b>Wywiad:</b> ${esc(v.wywiad)}</div>
+                    <div class="h-line"><b>Diagnoza:</b> ${esc(v.diagnoza)}${v.kod_icd10 ? ` [${esc(v.kod_icd10)}]` : ''}${v.zalecenia ? ` · <b>Zalecenia:</b> ${esc(v.zalecenia)}` : ''}</div>
+                    <div class="h-line"><b>Recepty (${rxs.length}):</b>${rxs.length ? '' : ' Brak'}
+                        ${rxs.map(r => `
+                            <div class="h-sub">[${esc(r.id_recepty)}] <b>${esc(r.nazwa_leku)}</b> — ${esc(r.dawkowanie)}${r.ilosc_opakowan ? ` (${esc(r.ilosc_opakowan)})` : ''}${r.uwagi ? ` · ${esc(r.uwagi)}` : ''}</div>
+                        `).join('')}
+                    </div>
+                    <div class="h-line"><b>Zlecenia badań (${labs.length}):</b>${labs.length ? '' : ' Brak'}
+                        ${labs.map(l => `
+                            <div class="h-sub">[${esc(l.id_zlecenia)}] <b>${esc(l.rodzaj_badania)}</b> (${esc(l.laboratorium)}) — <b>${esc(l.status)}</b>${l.uwagi_lekarza ? ` · Uwagi: ${esc(l.uwagi_lekarza)}` : ''}${l.status === 'Zrealizowane'
+                                ? ` · <b>Wynik:</b> ${esc(l.wynik)}${l.jednostki_zakres ? ` (norma: ${esc(l.jednostki_zakres)})` : ''}${l.opis_wyniku ? ` — ${esc(l.opis_wyniku)}` : ''}`
+                                : ''}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join('')}</div>`;
+}
+
+/* ==================================================
+   7. PANEL LABORANTA
+================================================== */
+
+function renderLabPanel() {
+    const orders = [...db.zlecenia_badan].sort((a, b) =>
+        (a.status === 'Oczekuje' ? 0 : 1) - (b.status === 'Oczekuje' ? 0 : 1)
+    );
+
+    el('app').innerHTML = `
+        <section class="panel">
+            <h2>Panel Laboranta — Lista zleceń badań</h2>
+            ${orders.length ? orders.map(z => {
+                const p = getPatient(z.id_pacjenta);
+                const doc = getDoctor(z.id_lekarza);
+                const isDone = z.status === 'Zrealizowane';
+
+                return `
+                    <div class="list-row">
+                        <div class="row-info">
+                            <span class="tag">${esc(z.id_zlecenia)}</span>
+                            <span class="tag ${isDone ? 'done' : 'wait'}">${esc(z.status)}</span>
+                            <b>${esc(z.rodzaj_badania)}</b>
+                            <div class="muted">
+                                Pacjent: <b>${esc(fullName(p))}</b> (${esc(z.id_pacjenta)}) · Wizyta: ${esc(z.id_wizyty)} · Lekarz: ${esc(fullName(doc))} · ${esc(z.laboratorium)}
+                            </div>
+                        </div>
+                        <div class="row-actions">
+                            <button class="${isDone ? 'secondary' : ''} sm" onclick="renderLabFulfillForm('${z.id_zlecenia}')">
+                                ${isDone ? 'Podgląd / Edytuj' : 'Wypełnij / Realizuj'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('') : '<p class="muted">Brak zleceń w systemie.</p>'}
+        </section>
+    `;
+}
+
+function renderLabFulfillForm(idZlecenia) {
+    const z = db.zlecenia_badan.find(x => x.id_zlecenia === idZlecenia);
+    const p = getPatient(z.id_pacjenta);
+    const doc = getDoctor(z.id_lekarza);
+    const v = db.wizyty.find(x => x.id_wizyty === z.id_wizyty);
+
+    el('app').innerHTML = `
+        <section class="panel">
+            <div class="toolbar">
+                <h2 style="margin:0">Realizacja zlecenia <span class="tag">${esc(z.id_zlecenia)}</span></h2>
+                <button class="secondary sm" onclick="renderLabPanel()">Powrót do listy</button>
+            </div>
+
+            <div class="detail-grid">
+                <div class="detail-box">
+                    <h3>Dane zlecenia</h3>
+                    <div><b>ID zlecenia:</b> ${esc(z.id_zlecenia)}</div>
+                    <div><b>ID wizyty:</b> ${esc(z.id_wizyty)} (${esc(v?.data_wizyty || '—')})</div>
+                    <div><b>Rodzaj badania:</b> ${esc(z.rodzaj_badania)}</div>
+                    <div><b>Laboratorium:</b> ${esc(z.laboratorium)}</div>
+                    <div><b>Status:</b> ${esc(z.status)}</div>
+                    <div><b>Lekarz zlecający:</b> ${esc(fullName(doc))} (${esc(z.id_lekarza)}, ${esc(doc?.specjalizacja || '—')})</div>
+                    <div><b>Uwagi lekarza:</b> ${esc(z.uwagi_lekarza || '—')}</div>
+                </div>
+                <div class="detail-box">
+                    <h3>Dane pacjenta</h3>
+                    <div><b>ID pacjenta:</b> ${esc(p.id_pacjenta)}</div>
+                    <div><b>Imię i nazwisko:</b> ${esc(fullName(p))}</div>
+                    <div><b>PESEL:</b> ${esc(p.pesel || '—')}</div>
+                    <div><b>Telefon:</b> ${esc(p.telefon || '—')}</div>
+                    <div><b>E-mail:</b> ${esc(p.email || '—')}</div>
+                    <div><b>Adres:</b> ${esc(p.adres || '—')}</div>
+                </div>
+            </div>
+
+            <form onsubmit="saveLabResult(event, '${z.id_zlecenia}')">
+                <label>Wynik badania *</label>
+                <textarea id="lr_wynik" required placeholder="Wprowadź uzyskane wartości...">${esc(z.wynik || '')}</textarea>
+
+                <label>Jednostki i zakres referencyjny</label>
+                <input id="lr_zakres" value="${esc(z.jednostki_zakres || '')}" placeholder="np. mg/l; norma 0–5">
+
+                <label>Opis / komentarz laboranta</label>
+                <textarea id="lr_opis" placeholder="Dodatkowy opis wyniku...">${esc(z.opis_wyniku || '')}</textarea>
+
+                <div class="form-actions">
+                    <button type="submit">Zapisz wynik i oznacz jako zrealizowane</button>
+                    <button type="button" class="secondary" onclick="renderLabPanel()">Anuluj</button>
+                </div>
+            </form>
+        </section>
+    `;
+}
+
+function saveLabResult(e, idZlecenia) {
+    e.preventDefault();
+    const z = db.zlecenia_badan.find(x => x.id_zlecenia === idZlecenia);
+    z.wynik = el('lr_wynik').value.trim();
+    z.jednostki_zakres = el('lr_zakres').value.trim();
+    z.opis_wyniku = el('lr_opis').value.trim();
+    z.status = 'Zrealizowane';
+    saveDB();
+    renderLabPanel();
+}
+
+/* ==================================================
+   8. PANEL GOŚCIA
+================================================== */
+
+function renderGuestPanel() {
+    const activeDoctors = db.lekarze.filter(d => !d.archiwum);
+
+    el('app').innerHTML = `
+        <section class="panel">
+            <h2>Informacje o przychodni (Widok Gościa)</h2>
+            <p class="muted">Aby zapisać się na wizytę lub przejrzeć dokumentację medyczną, zaloguj się jako Pacjent.</p>
+            <h3>Przyjmujący lekarze</h3>
+            ${activeDoctors.map(d => `
+                <div class="list-row">
+                    <div class="row-info">
+                        <span class="tag">${esc(d.id_lekarza)}</span>
+                        <b>${esc(fullName(d))}</b> — ${esc(d.specjalizacja)}
+                    </div>
+                </div>
+            `).join('')}
+        </section>
+    `;
+}
+
+renderLogin();
+</script>
+</body>
+</html>
